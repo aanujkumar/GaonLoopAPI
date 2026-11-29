@@ -1,0 +1,26 @@
+# Dependencies and generated output
+node_modules/
+coverage/
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+
+# Uploaded user content and private verification documents
+uploads/
+private_uploads/
+
+# Logs and local database artifacts
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.mdf
+*.ldf
+.DS_Store
+Thumbs.db
