@@ -53,6 +53,7 @@ SQL Server must accept TCP connections. For a local default instance, enable TCP
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `PORT` | No | API listening port; defaults to `5000`. |
+| `UPLOAD_ROOT` | No | Writable root directory for `uploads/` and `private_uploads/`; defaults to the server directory locally and `/tmp/gaonloop-storage` on Vercel. |
 | `DB_CONNECTION` | Yes | SQL Server connection string. |
 | `JWT_SECRET` | Yes for deployment | Signs authentication tokens. The code has a development fallback; configure a secret for real use. |
 | `CLIENT_URL` | No | Frontend URL used in notification links; defaults to `http://localhost:5173`. |
@@ -68,6 +69,8 @@ Without optional integration credentials, related features remain unconfigured o
 ## Upload storage
 
 Public listing and profile images are stored under `uploads/` and served at `/uploads/`. Identity and provider verification documents are stored under `private_uploads/` and must never be exposed as static files. Both directories contain runtime user data and are excluded from Git. Back them up and protect them according to your deployment's data retention needs.
+
+On Vercel, the server uses `/tmp/gaonloop-storage` because the deployed application directory is read-only. Files in `/tmp` are temporary and may disappear between invocations or deployments; use persistent object storage for uploads that need to survive.
 
 ## Deployment notes
 

@@ -2,15 +2,13 @@ import { Router } from 'express';
 import multer from 'multer';
 import crypto from 'crypto';
 import path from 'path';
-import fs from 'fs';
-import { fileURLToPath } from 'url';
 import { query } from '../db.js';
 import { searchPlaces } from '../places.js';
 import { h, requireAuth, requireRole, limiter } from '../middleware/auth.js';
+import { UPLOAD_DIR } from '../lib.js';
 
 const r = Router();
-export const UPLOAD_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'uploads');
-fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+export { UPLOAD_DIR };
 
 // ---- image upload (JPG/PNG/WEBP/GIF, max 3 MB) ----
 const upload = multer({
